@@ -1,0 +1,34 @@
+{
+    "name": "InputControls",
+    "maps": [
+        {
+            "name": "InputMap",
+            "id": "070a2523-842c-49dd-b0bb-bbcac3a4fdab",
+            "actions": [
+                {
+                    "name": "Menu",
+                    "type": "Button",
+                    "id": "db55652c-5056-4fb2-9606-ea887747cba3",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "b0c19aaf-f44c-403d-adc8-fefdbf533872",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Menu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
