@@ -8,7 +8,7 @@ public enum UnitType
     King = 6
 }
 
-public enum Players
+public enum Player
 {
     WhitePlayer = 1,
     BlackPlayer = 2
@@ -30,4 +30,21 @@ public enum GameEvent
     SwitchMode = 3,
     VizualizationPeriod = 4,
     NewTurn = 5
+}
+
+public enum NeighbourType
+{
+    forward,
+    forwardLeft,
+    forwardRight,
+    left,
+    right,
+    backwardLeft,
+    backwardRight,
+    top
+    //ltop,
+    //rtop,
+    //bottom,
+    //lbottom,
+    //rbottom
 }
