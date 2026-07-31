@@ -8,7 +8,7 @@ public enum UnitType
     King = 6
 }
 
-public enum Player
+public enum Team
 {
     WhitePlayer = 1,
     BlackPlayer = 2
@@ -16,20 +16,28 @@ public enum Player
 
 public enum GameStatus
 {
-    Lock = 1,
-    Select = 2,
-    Move = 3,
-    ConfirmMove
+    UnitSelecting = 1,
+    UnitSelected = 2,
+    TargetSelected = 3,
+    Vizualization = 4
+    //Lock = 1,
+    //Select = 2,
+    //Move = 3,
+    //ConfirmMove
 }
 
 public enum GameEvent
 {
-    Empty = 0,
-    Select = 1,
-    Cancel = 2,
-    SwitchMode = 3,
-    VizualizationPeriod = 4,
-    NewTurn = 5
+    NewTurn = 1,
+    SelectUnit = 2,
+    SelectTarget = 3,
+    ConfirmAction = 4
+    //Empty = 0,
+    //Select = 1,
+    //Cancel = 2,
+    ////SwitchMode = 3,
+    //VizualizationPeriod = 4,
+    //NewTurn = 5
 }
 
 public enum NeighbourType

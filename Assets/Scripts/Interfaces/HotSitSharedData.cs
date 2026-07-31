@@ -8,10 +8,10 @@ public class HotSitSharedData : ISharedData
     [Inject]
     private readonly SignalBus _signal;
     private bool _lock;
-    private GameStatus _status;
-    private GameEvent _event;
+    private GameStatus _status = GameStatus.UnitSelecting;
+    private GameEvent _event = GameEvent.NewTurn;
     
-    bool Lock {
+    bool ISharedData.Lock {
         get => _lock;
         set
         {
@@ -41,9 +41,7 @@ public class HotSitSharedData : ISharedData
         {
             Debug.Log(_status == value ? $"<b>[{nameof(GameEvent)}]</b> : <u>REPEAD</u> status: <b>{value}</b>" : $"<b>[{nameof(GameEvent)}]</b> : new event: <b>{value}</b>"); //проверить почему в Статусе выводится сообщене о событи
             _status = value;
-            _signal.Fire(value);
+            //_signal.Fire(value);
         } 
     }
-    
-    
 }

@@ -4,20 +4,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
-public class Battlefield : IDisposable
+public class Battlefield : /*MonoBehaviour, */IDisposable
 {
     private IGameplayCommand _command;
     private readonly CellSettings _cellSettings;
     private readonly ISharedData _data;
     private readonly Dictionary<CellNeighbour, Cell> _neighbours;
     private Cell[] _cells;
+    private SignalBus _signal;
 
     public event Action<Cell> OnCellClicked;
 
-    public Battlefield(SignalBus signal, ISharedData data, CellSettings cellSettings)
+    public Battlefield(SignalBus signal, ISharedData data, CellSettings cellSettings, Cell[] cells)
     {
         (_data, _cellSettings) = (data, cellSettings);
-        signal.Subscribe<GameEvent>(Callback);
+        _signal = signal;
+        _cells = cells;
+        _signal.Subscribe<GameEvent>(Callback);
     }
 
 
@@ -28,7 +31,7 @@ public class Battlefield : IDisposable
             cell.ResetSelect();
         }
 
-        if (_data.CurrentUnit != null) //почему-то пришлось делать публичным в интерфейсе, чтобы здесь стало доступным, хотя сделано публичным в наследуемом классе
+        if (_data.CurrentUnit != null)
         {
             _data.CurrentUnit.Cell.SetSelect(_cellSettings.Selected);
         }
@@ -36,8 +39,13 @@ public class Battlefield : IDisposable
 
     public void Dispose()
     {
-        throw new NotImplementedException();
+        for (int i = 0, iMax =  _cells.Length; i < iMax; i++)
+        {
+            _cells[i].OnPointerClickEvent -= OnCellClicked;
+        }
     }
+
+
 
     private readonly struct CellNeighbour : IEquatable<CellNeighbour> //реализуем для того, чтобы в словаре можно было находить совпадения по ключам
     {
