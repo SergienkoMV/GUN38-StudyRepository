@@ -10,7 +10,7 @@ public class HotSitSharedData : ISharedData
     private bool _lock;
     private GameStatus _status = GameStatus.UnitSelecting;
     private GameEvent _event = GameEvent.NewTurn;
-    
+
     bool ISharedData.Lock {
         get => _lock;
         set
@@ -24,24 +24,31 @@ public class HotSitSharedData : ISharedData
     public Unit CurrentUnit { get; set; }
     public Cell TargetCell { get; set; }
 
-    public GameEvent Event 
+    public GameEvent Event
     {
-        get => _event; 
+        get => _event;
         set
         {
             Debug.Log(_event == value ? $"<b>[{nameof(GameEvent)}]</b> : <u>REPEAD</u> event: <b>{value}</b>" : $"<b>[{nameof(GameEvent)}]</b> : new event: <b>{value}</b>");
             _event = value;
             _signal.Fire(value);
-        } 
+        }
     }
-    public GameStatus Status 
-    { 
+    public GameStatus Status
+    {
         get => _status;
         set
         {
-            Debug.Log(_status == value ? $"<b>[{nameof(GameEvent)}]</b> : <u>REPEAD</u> status: <b>{value}</b>" : $"<b>[{nameof(GameEvent)}]</b> : new event: <b>{value}</b>"); //проверить почему в Статусе выводится сообщене о событи
+            Debug.Log(_status == value ? $"<b>[{nameof(GameEvent)}]</b> : <u>REPEAD</u> status: <b>{value}</b>" : $"<b>[{nameof(GameEvent)}]</b> : new status: <b>{value}</b>"); //проверить почему в Статусе выводится сообщене о событи
             _status = value;
             //_signal.Fire(value);
-        } 
+        }
+    }
+
+    public ICollection<Cell> Accessibles { get; }
+
+    public void Reset()
+    {
+        //что здесь? Статус мы и так меням прямой записью. Юнита и клетку так же можно было бы напрямую почистить.
     }
 }

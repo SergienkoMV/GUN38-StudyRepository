@@ -16,10 +16,11 @@ public enum Team
 
 public enum GameStatus
 {
-    UnitSelecting = 1,
-    UnitSelected = 2,
-    TargetSelected = 3,
-    Vizualization = 4
+    Lock = 0,
+    UnitSelecting = 1, // выбираем юнита, которым будем ходить
+    TargetSelecting = 2, //выбираем цель для перемещения юнита
+    ConfirmationAction = 3, //подтверждаем ход
+    Vizualization = 4 //выполняем перемещение
     //Lock = 1,
     //Select = 2,
     //Move = 3,
@@ -28,10 +29,12 @@ public enum GameStatus
 
 public enum GameEvent
 {
-    NewTurn = 1,
-    SelectUnit = 2,
-    SelectTarget = 3,
-    ConfirmAction = 4
+    Empty = 0,
+    NewTurn = 1, //произошла смена игрока
+    UnitSelected = 2, //выбран юнит, которым будем ходить
+    TargetSelected = 3, //выбрана цель, куда будем ходить
+    ActionConfirmed = 4 //подверждено действие, здесь запускается анимациия и по окончанию устанавливается NewTurn
+
     //Empty = 0,
     //Select = 1,
     //Cancel = 2,

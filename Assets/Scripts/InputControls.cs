@@ -35,17 +35,57 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""36dbdf1b-06c7-4d97-bda7-7c9e4f09fa3a"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Confirm"",
+                    ""type"": ""Button"",
+                    ""id"": ""9349d0d9-056e-4e0c-9915-60ce73951aaa"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
                 {
                     ""name"": """",
                     ""id"": ""b0c19aaf-f44c-403d-adc8-fefdbf533872"",
-                    ""path"": ""<Keyboard>/escape"",
+                    ""path"": ""<Keyboard>/f10"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Menu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""aba53794-3fab-4f00-b812-5f4e19dd69b6"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""90d26930-14c1-4de1-9126-6be6d784e42a"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Confirm"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -57,6 +97,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         // InputMap
         m_InputMap = asset.FindActionMap("InputMap", throwIfNotFound: true);
         m_InputMap_Menu = m_InputMap.FindAction("Menu", throwIfNotFound: true);
+        m_InputMap_Cancel = m_InputMap.FindAction("Cancel", throwIfNotFound: true);
+        m_InputMap_Confirm = m_InputMap.FindAction("Confirm", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -119,11 +161,15 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_InputMap;
     private List<IInputMapActions> m_InputMapActionsCallbackInterfaces = new List<IInputMapActions>();
     private readonly InputAction m_InputMap_Menu;
+    private readonly InputAction m_InputMap_Cancel;
+    private readonly InputAction m_InputMap_Confirm;
     public struct InputMapActions
     {
         private @InputControls m_Wrapper;
         public InputMapActions(@InputControls wrapper) { m_Wrapper = wrapper; }
         public InputAction @Menu => m_Wrapper.m_InputMap_Menu;
+        public InputAction @Cancel => m_Wrapper.m_InputMap_Cancel;
+        public InputAction @Confirm => m_Wrapper.m_InputMap_Confirm;
         public InputActionMap Get() { return m_Wrapper.m_InputMap; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -136,6 +182,12 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Menu.started += instance.OnMenu;
             @Menu.performed += instance.OnMenu;
             @Menu.canceled += instance.OnMenu;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
+            @Confirm.started += instance.OnConfirm;
+            @Confirm.performed += instance.OnConfirm;
+            @Confirm.canceled += instance.OnConfirm;
         }
 
         private void UnregisterCallbacks(IInputMapActions instance)
@@ -143,6 +195,12 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Menu.started -= instance.OnMenu;
             @Menu.performed -= instance.OnMenu;
             @Menu.canceled -= instance.OnMenu;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
+            @Confirm.started -= instance.OnConfirm;
+            @Confirm.performed -= instance.OnConfirm;
+            @Confirm.canceled -= instance.OnConfirm;
         }
 
         public void RemoveCallbacks(IInputMapActions instance)
@@ -163,5 +221,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     public interface IInputMapActions
     {
         void OnMenu(InputAction.CallbackContext context);
+        void OnCancel(InputAction.CallbackContext context);
+        void OnConfirm(InputAction.CallbackContext context);
     }
 }

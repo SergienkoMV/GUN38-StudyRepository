@@ -27,7 +27,7 @@ public class SceneInstaller : MonoInstaller
         _controls.InputMap.Enable();
         Container.BindInstance(_controls.InputMap).AsSingle();
 
-        Container.BindInstance(FindObjectOfType<Cell>()); //попытаться понять, для чего нам это?
+        Container.BindInstance(FindObjectsOfType<Cell>()); //попытаться понять, для чего нам это?
         Container.BindInterfacesAndSelfTo<Battlefield>().AsSingle(); //регистрирует и интерфейсы, и конкретный тип. Непонятно для чего нам интерфейсы, возможно из-за IDisposal, но пока непонятно
 
         //Container.BindInstance(_camera).AsSingle(); //пока не нужна, так как мы не ориентируем надписи в сторону камеры
@@ -36,16 +36,16 @@ public class SceneInstaller : MonoInstaller
         Container.BindInstance(_cellSettings).AsSingle();
         //Container.BindInstance(_animationSettings).AsSingle();
 
-        //Container.BindInstance(FindObjectOfType<TurnIndicator>()).AsSingle();
+        Container.BindInstance(FindObjectOfType<TurnIndicator>()).AsSingle();
         //Container.BindInstance(FindObjectOfType<InteractIndicator>()).AsSingle();
 
-        //var units = FindObjectsOfType<Unit>();
-        //Container.BindInstance(units).AsSingle();
+        var units = FindObjectsOfType<Unit>();
+        Container.BindInstance(units).AsSingle();
 
         //Local gameplay
-        //var teams = units.Select(t => t.Team).Distinct().ToList();
-        //teams.Sort();
-        //Container.Bind<ITurn>().To<OneByOneTurn>().AsSingle().WithArguments(teams);
+        var teams = units.Select(t => t.Team).Distinct().ToList();
+        teams.Sort();
+        Container.Bind<ITurn>().To<OneByOneTurn>().AsSingle().WithArguments(teams); //можно было сделать bind для team и он передался бы в конструкторв OneByOne автоматически
         Container.Bind<ISharedData>().To<HotSitSharedData>().AsSingle();
         //Container.BindInterfacesTo<HeroesCommand>().AsSingle();
         //Container.BindInstance(_battleController).AsSingle();

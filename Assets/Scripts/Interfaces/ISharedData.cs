@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public interface ISharedData /*: MonoBehaviour*/
@@ -7,4 +8,8 @@ public interface ISharedData /*: MonoBehaviour*/
     GameStatus Status { get; set; }
     Unit CurrentUnit { get; set; }
     Cell TargetCell { get; set; }
+
+    ICollection<Cell> Accessibles { get; }
+
+    void Reset();
 }

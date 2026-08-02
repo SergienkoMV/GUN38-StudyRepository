@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5392907448612758423}
   - component: {fileID: 5679503580802197436}
   - component: {fileID: 745206653205738746}
+  - component: {fileID: 6403221876930931057}
   m_Layer: 0
   m_Name: Unit
   m_TagString: Untagged
@@ -78,5 +79,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _unitType: 0
-  _player: 0
-  _cell: {fileID: 0}
+  _team: 0
+  _speed: 0
+--- !u!114 &6403221876930931057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2332530931864326588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d67a79c0b33aac47b315e46c1d304e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

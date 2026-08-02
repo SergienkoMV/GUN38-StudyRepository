@@ -16,11 +16,12 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
     private Cell[] _cells;
     private CellSettings _cellSettings; //Injected
-    private ISharedData _playerData; //Injected
+    private ISharedData _data; //Injected
     public event Action OnMoveEndCallback;
 
     public Cell Cell { get; set; }
     public Team Team { get => _team; set => _team = value; }
+    public float MoveSpeed { get => _speed; }
 
     public VisualUnit Visual { get; private set; }
 
@@ -51,12 +52,13 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
     private void SetNearestCell()
     {
-        _cells = FindObjectsOfType<Cell>();
+        //_cells = FindObjectsOfType<Cell>();
         float distance = 0f;
         float previouseDistanse = 1000f;
         for (int i = 0, iMax = _cells.Length; i < iMax; i++)
         {
             distance = (this.transform.position - _cells[i].transform.position).magnitude;
+            //Debug.Log(this.name + "Distance: " + distance);
             if (Cell == null || previouseDistanse > distance)
             {
                 Cell = _cells[i];
@@ -64,7 +66,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             }
         }
         Cell.Unit = this;
-
+        //Debug.Log("Cell: " + Cell + " Unit: " + Cell.Unit);
     }
 
     public void Move(Cell cell)
@@ -102,26 +104,31 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     {
         //_carrentCell.OnPointerClickEvent(_carrentCell); //нужно реализовать метод у ячейки
 
-        Debug.Log("[Current Event] " + _playerData.Event); //удалить
-        Debug.Log("[Current Status] " + _playerData.Status); //удалить
-        if (_playerData.Lock) return; //будет ли использоваться данный статус при игре за одним компом?
+        Debug.Log("[Current Event] " + _data.Event); //удалить
+        Debug.Log("[Current Status] " + _data.Status); //удалить
 
-        if (_playerData.CurrentUnit == null)
+
+
+        if (_data.Lock) return; //будет ли использоваться данный статус при игре за одним компом?
+
+        if (_data.CurrentUnit == null)
         {
-            _playerData.CurrentUnit = this;
-            _playerData.Event = GameEvent.SelectUnit;
-            _playerData.Status = GameStatus.UnitSelected;
+            _data.CurrentUnit = this;
+            _data.Status = GameStatus.Lock;
+            _data.Event = GameEvent.NewTurn;
 
         }
-        else if (_playerData.CurrentUnit == this)
+        else if (_data.CurrentUnit == this)
         {
-            _playerData.CurrentUnit = null;
-            _playerData.Event = GameEvent.NewTurn; //возможно будет переводить ход на другого игрока, тогда надо будет дополнительный статус добавить
-            _playerData.Status = GameStatus.UnitSelecting;
-
+            _data.CurrentUnit = null;
+            _data.Status = GameStatus.UnitSelecting;
+            _data.Event = GameEvent.Empty; //возможно будет переводить ход на другого игрока, тогда надо будет дополнительный статус добавить
+            
+            
         }
         //Debug.Log(_playerData.Event);
         //Debug.Log(_playerData.Status);
+        Debug.Log("[Current Unit: ]" + _data.CurrentUnit);
         Cell.OnPointerClick(eventData);
     }
 
@@ -131,10 +138,11 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     }
 
     [Inject]
-    private void Construct(CellSettings cellSettings, ISharedData playerData/*, UnitGameSettings settings*/)
+    private void Construct(CellSettings cellSettings, ISharedData data, Cell[] cells/*, UnitGameSettings settings*/)
     {
         _cellSettings = cellSettings;
-        _playerData = playerData;
+        _data = data;
+        _cells = cells;
         //Settings = settings;
     }
 }

@@ -23,17 +23,29 @@ public class Battlefield : /*MonoBehaviour, */IDisposable
         _signal.Subscribe<GameEvent>(Callback);
     }
 
-
     private void Callback()
     {
-        foreach (var cell in _cells)
-        {
-            cell.ResetSelect();
-        }
+        //_data.CurrentUnit.Cell.ResetSelect();
+        //foreach (var cell in _cells)
+        //{
+        //    cell.ResetSelect();
+        //}
 
-        if (_data.CurrentUnit != null)
+        if (_data.Status == GameStatus.UnitSelecting && _data.CurrentUnit != null)
         {
             _data.CurrentUnit.Cell.SetSelect(_cellSettings.Selected);
+            if (_data.TargetCell == null || _data.TargetCell != _data.CurrentUnit.Cell)
+            {
+                _data.TargetCell = _data.CurrentUnit.Cell;
+            }
+            else
+            {
+                _data.TargetCell.ResetSelect();
+            }
+        }
+        else
+        {
+            Debug.Log("Select unit");
         }
     }
 
@@ -44,8 +56,6 @@ public class Battlefield : /*MonoBehaviour, */IDisposable
             _cells[i].OnPointerClickEvent -= OnCellClicked;
         }
     }
-
-
 
     private readonly struct CellNeighbour : IEquatable<CellNeighbour> //реализуем для того, чтобы в словаре можно было находить совпадения по ключам
     {
