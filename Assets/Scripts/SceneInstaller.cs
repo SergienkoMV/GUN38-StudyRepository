@@ -25,7 +25,7 @@ public class SceneInstaller : MonoInstaller
 
         _controls = new InputControls();
         _controls.InputMap.Enable();
-        Container.BindInstance(_controls.InputMap).AsSingle();
+        Container.BindInstance(_controls).AsSingle();
 
         Container.BindInstance(FindObjectsOfType<Cell>()); //попытаться понять, для чего нам это?
         Container.BindInterfacesAndSelfTo<Battlefield>().AsSingle(); //регистрирует и интерфейсы, и конкретный тип. Непонятно для чего нам интерфейсы, возможно из-за IDisposal, но пока непонятно
@@ -41,13 +41,15 @@ public class SceneInstaller : MonoInstaller
 
         var units = FindObjectsOfType<Unit>();
         Container.BindInstance(units).AsSingle();
+        //var cells = FindObjectsOfType<Cell>(); //уже складываем ячейки выше
+        //Container.BindInstance(cells).AsSingle();
 
         //Local gameplay
         var teams = units.Select(t => t.Team).Distinct().ToList();
         teams.Sort();
         Container.Bind<ITurn>().To<OneByOneTurn>().AsSingle().WithArguments(teams); //можно было сделать bind для team и он передался бы в конструкторв OneByOne автоматически
         Container.Bind<ISharedData>().To<HotSitSharedData>().AsSingle();
-        //Container.BindInterfacesTo<HeroesCommand>().AsSingle();
+        Container.BindInterfacesTo<HeroesCommand>().AsSingle();
         //Container.BindInstance(_battleController).AsSingle();
     }
 

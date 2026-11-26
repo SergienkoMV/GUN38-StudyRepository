@@ -14,7 +14,7 @@ public class CellSettings : ScriptableObject
 
     [field: SerializeField]
     [field: Tooltip("Поле в котором можно атаковать вражеского юнита")]
-    public Material Usable { get; private set; }
+    public Material Attakable { get; private set; }
 
     [field: SerializeField]
     [field: Tooltip("Поле в котором можно атаковать вражеского юнита и переместится")]

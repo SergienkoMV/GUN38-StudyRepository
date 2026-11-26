@@ -45,10 +45,25 @@ public class HotSitSharedData : ISharedData
         }
     }
 
-    public ICollection<Cell> Accessibles { get; }
+    public ICollection<Cell> Accessibles { get; set; }
+        //get 
+        //{
+            
+        //    List<Cell> cells = new List<Cell>();
+        //    cells.Add(new Cell());
+        //    return cells;
+        //}
+        //set
+        //{
+        //    cells = value;
+        //}
+    //}
 
     public void Reset()
     {
-        //что здесь? Статус мы и так меням прямой записью. Юнита и клетку так же можно было бы напрямую почистить.
+        //Здесь нужно сбросить выделение клеток. Для этого нужно для каждой ячекеки из списка доступных вызвать метод ResetSelect.
+
+        //CurrentUnit.Cell = null;
+        //CurrentUnit = null;
     }
 }

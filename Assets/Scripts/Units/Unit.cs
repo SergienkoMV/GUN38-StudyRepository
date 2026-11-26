@@ -12,18 +12,28 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     private Team _team;
     [SerializeField]
-    private float _speed;
+    //private float _speed;
 
     private Cell[] _cells;
     private CellSettings _cellSettings; //Injected
     private ISharedData _data; //Injected
     public event Action OnMoveEndCallback;
+    private bool _moved = false;
 
+    [field: SerializeField]
+    public UnitSettings Settings { get; private set; }
     public Cell Cell { get; set; }
+    public UnitType UnitType { get => _unitType; set => _unitType = value; }
     public Team Team { get => _team; set => _team = value; }
-    public float MoveSpeed { get => _speed; }
+    public float MoveSpeed { get => Settings.Speed; }
+    
+    public bool Moved { get => _moved; set => _moved = value; }
+
+
 
     public VisualUnit Visual { get; private set; }
+
+
 
     private void Awake()
     {
@@ -81,7 +91,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         var source = transform;
         var start = source.position;
         var end = cell.transform.position;
-        var time = Vector3.Distance(start, end) / _speed;
+        var time = Vector3.Distance(start, end) / MoveSpeed;
         var delta = 0f;
         while (delta < time)
         {
@@ -93,55 +103,15 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         OnMoveEndCallback?.Invoke();
     }
 
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        Cell.OnPointerEnter(eventData);
-    }
-
-    //public void OnPointerClick(PointerEventData eventData) => Cell.OnPointerClick(eventData);
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        //_carrentCell.OnPointerClickEvent(_carrentCell); //нужно реализовать метод у ячейки
-
-        Debug.Log("[Current Event] " + _data.Event); //удалить
-        Debug.Log("[Current Status] " + _data.Status); //удалить
-
-
-
-        if (_data.Lock) return; //будет ли использоваться данный статус при игре за одним компом?
-
-        if (_data.CurrentUnit == null)
-        {
-            _data.CurrentUnit = this;
-            _data.Status = GameStatus.Lock;
-            _data.Event = GameEvent.NewTurn;
-
-        }
-        else if (_data.CurrentUnit == this)
-        {
-            _data.CurrentUnit = null;
-            _data.Status = GameStatus.UnitSelecting;
-            _data.Event = GameEvent.Empty; //возможно будет переводить ход на другого игрока, тогда надо будет дополнительный статус добавить
-            
-            
-        }
-        //Debug.Log(_playerData.Event);
-        //Debug.Log(_playerData.Status);
-        Debug.Log("[Current Unit: ]" + _data.CurrentUnit);
-        Cell.OnPointerClick(eventData);
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        Cell.OnPointerExit(eventData);
-    }
+    public void OnPointerEnter(PointerEventData eventData) => Cell.OnPointerEnter(eventData);
+    public void OnPointerClick(PointerEventData eventData) => Cell.OnPointerClick(eventData);
+    public void OnPointerExit(PointerEventData eventData) => Cell.OnPointerExit(eventData);
 
     [Inject]
-    private void Construct(CellSettings cellSettings, ISharedData data, Cell[] cells/*, UnitGameSettings settings*/)
+    private void Construct(CellSettings cellSettings, /*ISharedData data, */Cell[] cells/*, UnitGameSettings settings*/)
     {
         _cellSettings = cellSettings;
-        _data = data;
+        //_data = data;
         _cells = cells;
         //Settings = settings;
     }

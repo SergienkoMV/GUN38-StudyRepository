@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Selected>k__BackingField: {fileID: 2100000, guid: 61aed6f10dcb9da46862abd8b16fe57d, type: 2}
   <Movable>k__BackingField: {fileID: 2100000, guid: a0455d78f28843c4cafcba24bdc468f7, type: 2}
-  <Usable>k__BackingField: {fileID: 0}
+  <Attakable>k__BackingField: {fileID: 2100000, guid: 11cf55eeedf27f147ab4b90d38584675, type: 2}
   <MoveAndUse>k__BackingField: {fileID: 2100000, guid: 11cf55eeedf27f147ab4b90d38584675, type: 2}

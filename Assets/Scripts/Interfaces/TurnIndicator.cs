@@ -38,18 +38,23 @@ public class TurnIndicator : MonoBehaviour
     {
         switch (arg)
         {
-            default:
-                return;
+
             case GameEvent.NewTurn:
-                if (_data.Status is not GameStatus.Lock)
+                if (_data.Lock)
                 {
-                    Debug.LogError("Game dosn't lock. Turn is cann't be changing");
-                    return;
+                    _data.Lock = false;
                 }
+                //if (_data.Status is not GameStatus.Lock)
+                //{
+                //    Debug.LogError("Game dosn't lock. Turn is cann't be changing");
+                //    return;
+                //}
                 //todo sync
                 _turn.Next();
                 Debug.Log("_turn = " + _turn.Current);
                 break;
+            default:
+                return;
         }
         SetupIcon();
     }
@@ -59,11 +64,15 @@ public class TurnIndicator : MonoBehaviour
         var (enable, disable) = _leftPlayer.team == _turn.Current ? (_leftPlayer, _rightPlayer) : (_rightPlayer, _leftPlayer);
         enable.arrow.enabled = true;
         enable.icon.transform.localScale = Vector3.one;
-        enable.icon.color = new Color(1f, 1f, 1f, 1f);
+        //enable.icon.color.a = 1f; //new Color(1f, 1f, 1f, 1f);
+        Color ec = enable.icon.color;
+        ec.a = 1f;
 
         disable.arrow.enabled = false;
         disable.icon.transform.localScale = Vector3.one * _diableScale;
-        disable.icon.color = new Color(1f, 1f, 1f, _disableAlpha);
+        //disable.icon.color = new Color(1f, 1f, 1f, _disableAlpha);
+        Color dc = disable.icon.color;
+        dc.a = _disableAlpha;
     }
 
     [Inject]
